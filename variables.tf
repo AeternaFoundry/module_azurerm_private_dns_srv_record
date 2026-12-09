@@ -12,6 +12,11 @@ Required:
         - weight (required)
 Optional:
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +29,12 @@ EOT
       priority = number
       target   = string
       weight   = number
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

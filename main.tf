@@ -15,5 +15,15 @@ resource "azurerm_private_dns_srv_record" "private_dns_srv_records" {
       weight   = record.value.weight
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
