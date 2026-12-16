@@ -56,6 +56,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.private_dns_srv_records : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.private_dns_zone_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.private_dns_srv_records : (
         alltrue([for item in v.record : (item.priority >= 0 && item.priority <= 65535)])
       )
     ])
@@ -101,6 +109,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
